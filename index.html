@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261202164616">
+<meta name="build" content="20261202165106">
 <title>Jyotish Guru Vinod Sharma Ji — Hapur</title>
 <meta name="description" content="Jyotish Guru Vinod Sharma Ji, Brijvihar, Delhi Road, Hapur — Kundli analysis, Vastu, palmistry, face reading, relationship guidance. Call 9837114575.">
 <link rel="canonical" href="https://vinitsharma6433-cpu.github.io/WEB/">
@@ -252,6 +252,8 @@ section{padding:62px 0}
 .bk-win.sel{border-color:var(--gold);background:#fff6df;font-weight:600}
 .bk-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
 .bk-back{color:#33405c;border-color:#e2d8c4}
+@keyframes bkNeed{0%,100%{box-shadow:0 0 0 0 rgba(179,38,30,0)}30%,70%{box-shadow:0 0 0 4px rgba(179,38,30,.35)}}
+.bk-need{border-radius:14px;animation:bkNeed 1.4s ease 1;outline:2px solid rgba(179,38,30,.55);outline-offset:4px}
 .bk-err{color:#b3261e;font-size:13.5px;min-height:18px;margin-top:8px}
 .bk-sum{background:#f7f1e4;border-radius:14px;padding:12px 14px;font-size:14px;color:#33405c;margin-bottom:16px;line-height:1.7}
 .bk-sum b{color:var(--ink)}
@@ -759,10 +761,15 @@ var BOOKING = {
       b.classList.add('sel'); cb(+b.dataset.i); $('bkErr1').textContent = '';
     });
   }
-  pick($('bkSvcs'), 'bk-svc', function (i) { st.svc = BOOKING.services[i]; });
-  pick($('bkDays'), 'bk-day', function (i) { st.day = days[i]; });
+  pick($('bkSvcs'), 'bk-svc', function (i) { st.svc = BOOKING.services[i]; if (!st.day) nudge('bkDays', false); });
+  pick($('bkDays'), 'bk-day', function (i) { st.day = days[i]; if (!st.win) nudge('bkWins', false); });
   pick($('bkWins'), 'bk-win', function (i) { st.win = BOOKING.windows[i]; });
 
+  function nudge(id, flash) {
+    var el = $(id), h = el.previousElementSibling;
+    (h || el).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (flash) { el.classList.remove('bk-need'); void el.offsetWidth; el.classList.add('bk-need'); setTimeout(function () { el.classList.remove('bk-need'); }, 2600); }
+  }
   function go(n) {
     document.querySelectorAll('.bk-pane').forEach(function (p) { p.classList.remove('on'); });
     $('bk' + n).classList.add('on');
@@ -774,8 +781,10 @@ var BOOKING = {
   document.querySelectorAll('.bk-back').forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.to); }); });
 
   $('bkNext1').addEventListener('click', function () {
-    var e = !st.svc ? 'Kripya ek seva chunein.' : !st.day ? 'Kripya din chunein.' : !st.win ? 'Kripya samay chunein.' : '';
-    $('bkErr1').textContent = e; if (!e) go(2);
+    var miss = !st.svc ? 'bkSvcs' : !st.day ? 'bkDays' : !st.win ? 'bkWins' : '';
+    var e = { bkSvcs: '⬆ Upar se ek seva chunein.', bkDays: '⬆ Upar se din chunein.', bkWins: '⬆ Upar se samay chunein.' }[miss] || '';
+    $('bkErr1').textContent = e; if (!e) return go(2);
+    nudge(miss, true);
   });
 
   var val = function (id) { return $(id).value.trim(); };
