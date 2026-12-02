@@ -165,7 +165,12 @@ section{padding:62px 0}
 .cbox small{display:block;margin-top:6px;font-size:13px;color:#9fb0ca}
 
 .mapbox{margin-top:22px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0d2244}
+.mapwrap{position:relative}
 .mapbox iframe{display:block;width:100%;height:340px;border:0;filter:saturate(.9)}
+.mapclick{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:flex-end;padding:12px;text-decoration:none}
+.mapclick span{background:#fff;color:#0d2244;font-weight:600;font-size:13.5px;padding:8px 14px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.mapbar a.addr{color:#cdd7e8;text-decoration:none}
+.mapbar a.addr:hover{color:#f0cd7a}
 .mapbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px;color:#cdd7e8;font-size:14px}
 .mapbar b{color:#fff}
 footer{background:#050f1f;color:#8b9ab4;padding:30px 0 96px;font-size:13.4px;text-align:center}
@@ -212,7 +217,7 @@ footer .dis{max-width:62ch;margin:14px auto 0;font-size:12px;color:#6c7b94}
 "telephone":"+91-9837114575","url":"https://vinitsharma6433-cpu.github.io/WEB/",
 "image":"https://vinitsharma6433-cpu.github.io/WEB/og-v2.jpg",
 "address":{"@type":"PostalAddress","streetAddress":"Brij Vihar Colony, Arjun Nagar, Delhi Road","addressLocality":"Hapur","addressRegion":"Uttar Pradesh","postalCode":"245101","addressCountry":"IN"},
-"geo":{"@type":"GeoCoordinates","latitude":28.7289828,"longitude":77.762385}}
+"hasMap":"https://www.google.com/maps/search/?api=1&query=PQH6%2BHXR+Hapur","geo":{"@type":"GeoCoordinates","latitude":28.7289828,"longitude":77.762385}}
 </script>
 </head>
 <body>
@@ -473,7 +478,7 @@ footer .dis{max-width:62ch;margin:14px auto 0;font-size:12px;color:#6c7b94}
       </div>
       <div class="cbox">
         <div class="k">Address</div>
-        <div class="v"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=28.7289828,77.762385" target="_blank" rel="noopener">Brijvihar, Delhi Road, Hapur</a></div>
+        <div class="v"><a href="https://www.google.com/maps/search/?api=1&amp;query=PQH6%2BHXR+Hapur" target="_blank" rel="noopener">Brijvihar, Delhi Road, Hapur ↗</a></div>
         <small>Brij Vihar Colony, Arjun Nagar, Hapur, UP 245101</small>
       </div>
       <div class="cbox">
@@ -483,10 +488,13 @@ footer .dis{max-width:62ch;margin:14px auto 0;font-size:12px;color:#6c7b94}
       </div>
     </div>
     <div class="mapbox" id="location">
-      <iframe title="Location map: Brij Vihar Colony, Hapur" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-        src="https://www.google.com/maps?q=28.7289828,77.762385&amp;z=16&amp;output=embed"></iframe>
+      <div class="mapwrap">
+        <iframe title="Location map: Brij Vihar Colony, Hapur" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=28.7289828,77.762385&amp;z=16&amp;output=embed"></iframe>
+        <a class="mapclick" href="https://www.google.com/maps/search/?api=1&amp;query=PQH6%2BHXR+Hapur" target="_blank" rel="noopener" aria-label="Google Maps mein location kholein"><span>📍 Google Maps mein kholein ↗</span></a>
+      </div>
       <div class="mapbar">
-        <span><b>📍 Brij Vihar Colony</b>, Arjun Nagar, Delhi Road, Hapur 245101</span>
+        <a class="addr" href="https://www.google.com/maps/search/?api=1&amp;query=PQH6%2BHXR+Hapur" target="_blank" rel="noopener"><b>📍 Brij Vihar Colony</b>, Arjun Nagar, Delhi Road, Hapur 245101</a>
         <a class="btn btn-gold btn-sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=28.7289828,77.762385" target="_blank" rel="noopener">Rasta dekhein (Directions)</a>
       </div>
     </div>
@@ -518,7 +526,7 @@ footer .dis{max-width:62ch;margin:14px auto 0;font-size:12px;color:#6c7b94}
 <div class="bottombar">
   <a href="tel:+919837114575" class="g">📞 Call Now</a>
   <a href="https://wa.me/919837114575?text=Namaste%20Guru%20ji" target="_blank" rel="noopener">💬 WhatsApp</a>
-  <a href="#location">📍 Location</a>
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=PQH6%2BHXR+Hapur" target="_blank" rel="noopener">📍 Location</a>
 </div>
 
 <script>
