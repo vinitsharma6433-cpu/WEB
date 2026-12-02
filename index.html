@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261202163233">
+<meta name="build" content="20261202164616">
 <title>Jyotish Guru Vinod Sharma Ji — Hapur</title>
 <meta name="description" content="Jyotish Guru Vinod Sharma Ji, Brijvihar, Delhi Road, Hapur — Kundli analysis, Vastu, palmistry, face reading, relationship guidance. Call 9837114575.">
 <link rel="canonical" href="https://vinitsharma6433-cpu.github.io/WEB/">
@@ -18,7 +18,12 @@
 <meta property="og:locale" content="hi_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://vinitsharma6433-cpu.github.io/WEB/og-v2.jpg">
-<link rel="icon" type="image/png" href="guru.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#07152b">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Guru Ji">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Noto+Sans+Devanagari:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -60,6 +65,8 @@ a{color:inherit}
 .btn-wa{background:#1faa54;color:#fff;box-shadow:0 8px 22px rgba(31,170,84,.3)}
 .btn-ghost{background:transparent;color:#fff;border:1px solid var(--line)}
 .btn-sm{padding:9px 16px;font-size:13.5px}
+.topbar .btn{white-space:nowrap}
+@media(max-width:480px){.ib-t{display:none}.topbar #installBtn{padding:8px 11px}}
 
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;color:#fff;
@@ -221,6 +228,51 @@ section{padding:62px 0}
 @media(min-width:720px){.lok-stage{height:560px}.lok-card{right:auto}}
 @media(max-width:480px){.lok-hint{display:none}.lok-top{justify-content:flex-end}}
 
+/* ---- Booking ---- */
+.bk{background:#fff;border:1px solid #efe3cb;border-radius:22px;padding:22px;box-shadow:0 18px 50px rgba(10,27,53,.09);max-width:820px;margin:0 auto}
+.bk-steps{list-style:none;display:flex;gap:8px;padding:0;margin:0 0 20px}
+.bk-steps li{flex:1;display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;background:#f7f1e4;color:#8a7f6a;font-size:13px;font-weight:600}
+.bk-steps b{width:24px;height:24px;flex:0 0 24px;border-radius:50%;display:grid;place-items:center;background:#e8dcc2;color:#6d5d3d;font-size:12.5px}
+.bk-steps li.on{background:#0d2244;color:#f0cd7a}.bk-steps li.on b{background:var(--gold);color:#2a1a00}
+.bk-steps li.done b{background:#1faa54;color:#fff}
+.bk-pane{display:none}.bk-pane.on{display:block}
+.bk-h{font-family:'Inter','Noto Sans Devanagari',sans-serif;font-size:15px;font-weight:700;color:#33405c;margin:6px 0 10px}
+.bk-svcs{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:16px}
+.bk-svc{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;cursor:pointer;font:inherit;padding:12px 14px;border-radius:13px;border:1.5px solid #eadfc8;background:#fffdf8;color:var(--ink);transition:border-color .15s,background .15s}
+.bk-svc:hover{border-color:var(--gold)}
+.bk-svc.sel{border-color:var(--gold);background:#fff6df;box-shadow:0 0 0 3px rgba(217,169,60,.18)}
+.bk-svc b{display:block;font-size:14.5px}.bk-svc small{color:var(--muted);font-size:12.5px}
+.bk-svc .pr{font-weight:700;color:#8a6a1f;white-space:nowrap;font-size:15px}
+.bk-days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scroll-snap-type:x mandatory}
+.bk-day{flex:0 0 auto;scroll-snap-align:start;min-width:64px;text-align:center;cursor:pointer;font:inherit;padding:8px 6px;border-radius:12px;border:1.5px solid #eadfc8;background:#fffdf8;color:var(--ink)}
+.bk-day small{display:block;font-size:11px;color:var(--muted)}.bk-day b{font-size:18px}
+.bk-day.sel{border-color:var(--gold);background:#0d2244;color:#fff}.bk-day.sel small{color:#f0cd7a}
+.bk-wins{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.bk-win{cursor:pointer;font:inherit;font-size:13.5px;padding:9px 14px;border-radius:999px;border:1.5px solid #eadfc8;background:#fffdf8;color:var(--ink)}
+.bk-win.sel{border-color:var(--gold);background:#fff6df;font-weight:600}
+.bk-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.bk-back{color:#33405c;border-color:#e2d8c4}
+.bk-err{color:#b3261e;font-size:13.5px;min-height:18px;margin-top:8px}
+.bk-sum{background:#f7f1e4;border-radius:14px;padding:12px 14px;font-size:14px;color:#33405c;margin-bottom:16px;line-height:1.7}
+.bk-sum b{color:var(--ink)}
+.bk-pay{display:grid;gap:16px;grid-template-columns:1fr;align-items:center}
+.bk-qr{text-align:center}
+.bk-qr #bkQr{display:inline-block;padding:10px;background:#fff;border:1px solid #eadfc8;border-radius:14px}
+.bk-qr #bkQr img,.bk-qr #bkQr svg{display:block;width:190px;height:190px}
+.bk-qr small{display:block;color:var(--muted);font-size:12px;margin-top:6px}
+.bk-amt{font-family:'Cinzel',serif;font-size:34px;color:#0d2244;font-weight:700}
+.bk-upi{width:100%;margin:8px 0 10px}
+.bk-vpa{font-size:13.5px;color:#33405c;word-break:break-all}
+.bk-copy{font:inherit;font-size:12px;border:1px solid #e2d8c4;background:#fff;border-radius:8px;padding:2px 8px;cursor:pointer;margin-left:4px}
+.bk-how{margin:12px 0 0;padding-left:18px;font-size:13.2px;color:var(--muted)}
+.bk-off{background:#fff6df;border:1px dashed var(--gold);border-radius:12px;padding:12px 14px;font-size:14px;color:#5b4a1f}
+.bk-done{text-align:center;padding:16px 4px}
+.bk-tick{width:62px;height:62px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:#1faa54;color:#fff;font-size:32px}
+.bk-done h3{font-size:20px}
+.bk-done p{color:var(--muted);margin-top:8px}
+@media(min-width:720px){.bk{padding:30px}.bk-svcs{grid-template-columns:1fr 1fr}.bk-pay{grid-template-columns:auto 1fr}}
+@media(max-width:719px){.bk-steps span{display:none}.bk-steps li{justify-content:center}.bk-steps li.on span{display:inline}}
+
 footer{background:#050f1f;color:#8b9ab4;padding:30px 0 96px;font-size:13.4px;text-align:center}
 footer b{color:#e7d9b6;font-family:'Cinzel',serif;display:block;margin-bottom:6px;font-size:15px}
 footer .dis{max-width:62ch;margin:14px auto 0;font-size:12px;color:#6c7b94}
@@ -297,10 +349,10 @@ footer .dis{max-width:62ch;margin:14px auto 0;font-size:12px;color:#6c7b94}
       <a href="#services">Services</a>
       <a href="#why">Why Us</a>
       <a href="#lok">3D Grah</a>
-      <a href="#book">Kundli</a>
+      <a href="#book">Book Now</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="btn btn-gold btn-sm" href="tel:+919837114575">Call Now</a>
+    <span style="display:flex;gap:8px;align-items:center"><button class="btn btn-ghost btn-sm" id="installBtn" type="button" title="App install karein" hidden>📲<span class="ib-t"> App</span></button><a class="btn btn-gold btn-sm" href="tel:+919837114575">Call Now</a></span>
   </div>
 </div>
 
@@ -329,6 +381,7 @@ footer .dis{max-width:62ch;margin:14px auto 0;font-size:12px;color:#6c7b94}
           98371 14575
         </a>
         <a class="btn btn-wa" href="https://wa.me/919837114575?text=Namaste%20Guru%20ji%2C%20mujhe%20jyotish%20paramarsh%20chahiye." target="_blank" rel="noopener">WhatsApp par baat karein</a>
+        <a class="btn btn-ghost" href="#book">📅 Book &amp; Pay</a>
       </div>
       <div class="pills">
         <span class="pill">✦ Vedic Jyotish</span>
@@ -485,63 +538,85 @@ footer .dis{max-width:62ch;margin:14px auto 0;font-size:12px;color:#6c7b94}
 <section id="book">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">Book a Consultation</p>
-      <h2>कुंडली परामर्श बुक करें</h2>
-      <p>Apni detail bhar dein — WhatsApp par seedha Guru ji ko message chala jayega.</p>
+      <p class="eyebrow">Book &amp; Pay</p>
+      <h2>परामर्श बुक करें</h2>
+      <p>3 aasaan steps — seva chunein, detail bharein, UPI se pay karein. Booking seedha Guru ji ke WhatsApp par jayegi.</p>
       <div class="rule"></div>
     </div>
-    <div class="formwrap">
-      <form id="bookForm" novalidate>
-        <div class="field">
-          <label for="f-name">पूरा नाम / Full Name *</label>
-          <input id="f-name" name="name" type="text" placeholder="जैसे: राहुल शर्मा" required>
+    <div class="bk">
+      <ol class="bk-steps" aria-label="Booking steps">
+        <li class="on" data-s="1"><b>1</b><span>Seva &amp; din</span></li>
+        <li data-s="2"><b>2</b><span>Aapki detail</span></li>
+        <li data-s="3"><b>3</b><span>Payment</span></li>
+      </ol>
+
+      <!-- STEP 1 -->
+      <div class="bk-pane on" id="bk1">
+        <h3 class="bk-h">Seva chunein</h3>
+        <div class="bk-svcs" id="bkSvcs"></div>
+        <h3 class="bk-h">Din chunein</h3>
+        <div class="bk-days" id="bkDays"></div>
+        <h3 class="bk-h">Samay (pasand)</h3>
+        <div class="bk-wins" id="bkWins"></div>
+        <p class="bk-err" id="bkErr1"></p>
+        <div class="bk-nav"><span></span><button class="btn btn-gold" type="button" id="bkNext1">Aage badhein →</button></div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="bk-pane" id="bk2">
+        <div class="two">
+          <div class="field"><label for="b-name">पूरा नाम / Full Name *</label><input id="b-name" type="text" autocomplete="name" placeholder="जैसे: राहुल शर्मा"></div>
+          <div class="field"><label for="b-phone">मोबाइल नंबर *</label><input id="b-phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10 अंक" maxlength="18"></div>
         </div>
         <div class="two">
-          <div class="field">
-            <label for="f-dob">जन्म तिथि / Date of Birth *</label>
-            <input id="f-dob" name="dob" type="date" required>
-          </div>
-          <div class="field">
-            <label for="f-tob">जन्म समय / Time of Birth</label>
-            <input id="f-tob" name="tob" type="time">
-          </div>
+          <div class="field"><label for="b-dob">जन्म तिथि *</label><input id="b-dob" type="date"></div>
+          <div class="field"><label for="b-tob">जन्म समय</label><input id="b-tob" type="time"></div>
         </div>
-        <div class="two">
-          <div class="field">
-            <label for="f-place">जन्म स्थान / Birth Place *</label>
-            <input id="f-place" name="place" type="text" placeholder="City, State" required>
+        <div class="field"><label for="b-place">जन्म स्थान *</label><input id="b-place" type="text" placeholder="City, State"></div>
+        <div class="field"><label for="b-msg">समस्या / Aapka sawaal</label><textarea id="b-msg" rows="3" placeholder="Short mein likhein..."></textarea></div>
+        <p class="bk-err" id="bkErr2"></p>
+        <div class="bk-nav"><button class="btn btn-ghost bk-back" type="button" data-to="1">← Peeche</button><button class="btn btn-gold" type="button" id="bkNext2">Payment par jaayein →</button></div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="bk-pane" id="bk3">
+        <div class="bk-sum" id="bkSum"></div>
+        <div id="bkPayOn">
+          <div class="bk-pay">
+            <div class="bk-qr"><div id="bkQr" aria-label="UPI QR code"></div><small>Kisi bhi UPI app se scan karein</small></div>
+            <div class="bk-payr">
+              <div class="bk-amt">₹<span id="bkAmt"></span></div>
+              <a class="btn btn-wa bk-upi" id="bkUpi" href="#">📱 UPI app se pay karein</a>
+              <div class="bk-vpa">UPI ID: <b id="bkVpa"></b> <button type="button" class="bk-copy" id="bkCopy">Copy</button></div>
+              <ol class="bk-how">
+                <li>Upar diye button / QR se <b>₹<span class="bkAmt2"></span></b> pay karein</li>
+                <li>Payment ke baad UPI app mein <b>UTR / Transaction ID</b> (12 ank) milega</li>
+                <li>Wo neeche daal kar booking bhejein</li>
+              </ol>
+            </div>
           </div>
-          <div class="field">
-            <label for="f-service">सेवा / Service</label>
-            <select id="f-service" name="service">
-              <option>Kundli Analysis</option>
-              <option>Vastu Consultant</option>
-              <option>Face Reader</option>
-              <option>Palm Reader</option>
-              <option>Relationship Coach</option>
-              <option>Motivation Speaker</option>
-              <option>Grah Dosh Shanti</option>
-              <option>Ratna Salah</option>
-              <option>Pooja-Path &amp; Yagya</option>
-              <option>Vivah Milan</option>
-            </select>
+          <div class="field" style="margin-top:14px"><label for="b-utr">UTR / Transaction ID *</label><input id="b-utr" type="text" inputmode="numeric" placeholder="12 अंकों का नंबर" maxlength="22"></div>
+        </div>
+        <div id="bkPayOff" class="bk-off">Online payment jald shuru hoga. Abhi booking bhejein — Guru ji WhatsApp par fees aur payment ka tareeka batayenge.</div>
+        <p class="bk-err" id="bkErr3"></p>
+        <div class="bk-nav"><button class="btn btn-ghost bk-back" type="button" data-to="2">← Peeche</button><button class="btn btn-wa" type="button" id="bkSend">✅ Booking WhatsApp par bhejein</button></div>
+      </div>
+
+      <!-- DONE -->
+      <div class="bk-pane" id="bk4">
+        <div class="bk-done">
+          <div class="bk-tick">✓</div>
+          <h3>Booking taiyaar — ID <span id="bkId"></span></h3>
+          <p>WhatsApp khul gaya hoga. Wahan <b>Send</b> dabana na bhoolein. Guru ji payment check karke samay confirm karenge.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px">
+            <a class="btn btn-wa btn-sm" id="bkWaAgain" href="#" target="_blank" rel="noopener">WhatsApp dobara kholein</a>
+            <button class="btn btn-ghost btn-sm" type="button" id="bkCopyMsg" style="color:#23402f;border-color:#bfe3cd">Message copy karein</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="bkNew" style="color:#33405c;border-color:#e2d8c4">Nayi booking</button>
           </div>
-        </div>
-        <div class="field">
-          <label for="f-msg">समस्या / Your Question</label>
-          <textarea id="f-msg" name="msg" rows="3" placeholder="Jo poochhna hai, short mein likhein..."></textarea>
-        </div>
-        <button class="btn btn-wa" type="submit" style="width:100%">WhatsApp par bhejein</button>
-        <p class="note">Ya seedha call karein — <a href="tel:+919837114575" style="color:#8a6a1f;font-weight:600">98371 14575</a></p>
-      </form>
-      <div class="out" id="out">
-        <pre id="outText"></pre>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <a class="btn btn-wa btn-sm" id="waLink" href="#" target="_blank" rel="noopener">WhatsApp kholein</a>
-          <button class="btn btn-ghost btn-sm" id="copyBtn" style="color:#23402f;border-color:#bfe3cd">Copy message</button>
         </div>
       </div>
     </div>
+    <p class="note">Ya seedha call karein — <a href="tel:+919837114575" style="color:#8a6a1f;font-weight:600">98371 14575</a></p>
   </div>
 </section>
 
@@ -594,6 +669,7 @@ footer .dis{max-width:62ch;margin:14px auto 0;font-size:12px;color:#6c7b94}
     <b>ॐ Jyotish Guru Vinod Sharma Ji</b>
     Brijvihar, Delhi Road, Hapur · 98371 14575
     <p class="dis">Jyotish paramarsh margdarshan ke liye hai. Chikitsa, kanooni ya vittiya salah ka vikalp nahin hai — un vishayon mein kripya yogya professional se salah lein.</p>
+    <p id="iosHint" hidden style="margin-top:10px;font-size:12.5px;color:#cdd7e8">📲 iPhone par app banane ke liye: Share ⬆ → <b>Add to Home Screen</b></p>
     <p style="margin-top:12px;font-size:11.5px">© <span id="yr"></span> Jyotish Guru Vinod Sharma Ji. All rights reserved.</p>
   </div>
 </footer>
@@ -616,57 +692,166 @@ footer .dis{max-width:62ch;margin:14px auto 0;font-size:12px;color:#6c7b94}
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear();
 
-var form = document.getElementById('bookForm');
-var out = document.getElementById('out');
-var outText = document.getElementById('outText');
-var waLink = document.getElementById('waLink');
+/* ---- App (PWA): install + offline ---- */
+if ('serviceWorker' in navigator) { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
+(function () {
+  var btn = document.getElementById('installBtn'), deferred = null;
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; if (!standalone) btn.hidden = false; });
+  btn.addEventListener('click', function () {
+    if (!deferred) return; deferred.prompt();
+    deferred.userChoice.finally(function () { deferred = null; btn.hidden = true; });
+  });
+  window.addEventListener('appinstalled', function () { btn.hidden = true; });
+  if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone) document.getElementById('iosHint').hidden = false;
+})();
 
-form.addEventListener('submit', function (e) {
-  e.preventDefault();
-  var g = function (id) { return document.getElementById(id).value.trim(); };
-  var name = g('f-name'), dob = g('f-dob'), place = g('f-place');
-  var dobTxt = dob ? dob.split('-').reverse().join('-') : '';
-  if (!name || !dob || !place) {
-    alertBox('Kripya naam, janm tithi aur janm sthan bharein.');
-    return;
+/* =====================================================================
+   BOOKING CONFIG — sirf yahan badlo
+   upiId  : Guru ji ka UPI ID (khaali hai to payment step band rahega)
+   price  : rupaye mein (null = rate abhi tay nahi, booking free request jayegi)
+   ===================================================================== */
+var BOOKING = {
+  upiId: '',                       // jaise: '9837114575@ybl'
+  payeeName: 'Vinod Sharma',
+  whatsapp: '919837114575',
+  daysAhead: 14,
+  windows: ['Subah 10 – 1', 'Dopahar 1 – 4', 'Shaam 4 – 8'],
+  services: [
+    { id: 'kundli',  name: 'Kundli Analysis',      hi: 'जन्म कुंडली विश्लेषण', price: null },
+    { id: 'vivah',   name: 'Vivah Milan',          hi: 'विवाह मिलान',          price: null },
+    { id: 'grah',    name: 'Grah Dosh Shanti',     hi: 'ग्रह दोष शांति',        price: null },
+    { id: 'ratna',   name: 'Ratna Salah',          hi: 'रत्न सलाह',            price: null },
+    { id: 'vastu',   name: 'Vastu Consultant',     hi: 'वास्तु परामर्श',         price: null },
+    { id: 'palm',    name: 'Palm Reading',         hi: 'हस्तरेखा',              price: null },
+    { id: 'face',    name: 'Face Reading',         hi: 'मुख पठन',              price: null },
+    { id: 'pooja',   name: 'Pooja-Path & Yagya',   hi: 'पूजा-पाठ एवं यज्ञ',      price: null },
+    { id: 'rel',     name: 'Relationship Coach',   hi: 'संबंध परामर्श',          price: null },
+    { id: 'motiv',   name: 'Motivation Session',   hi: 'मोटिवेशन सत्र',          price: null }
+  ]
+};
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var st = { svc: null, day: null, win: null, id: '', msg: '' };
+  var DAYS = ['Ravi', 'Som', 'Mangal', 'Budh', 'Guru', 'Shukra', 'Shani'];
+  var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var payReady = function () { return !!(BOOKING.upiId && st.svc && st.svc.price); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  // --- step 1: services, days, windows
+  $('bkSvcs').innerHTML = BOOKING.services.map(function (s, i) {
+    return '<button type="button" class="bk-svc" data-i="' + i + '"><span><b>' + esc(s.name) + '</b><small>' + esc(s.hi) + '</small></span>' +
+      '<span class="pr">' + (s.price ? '₹' + s.price : 'Rate: puchhein') + '</span></button>';
+  }).join('');
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var days = [];
+  for (var d = 0; d < BOOKING.daysAhead; d++) { var x = new Date(today); x.setDate(today.getDate() + d); days.push(x); }
+  $('bkDays').innerHTML = days.map(function (x, i) {
+    return '<button type="button" class="bk-day" data-i="' + i + '"><small>' + (i === 0 ? 'Aaj' : i === 1 ? 'Kal' : DAYS[x.getDay()]) + '</small><b>' + x.getDate() + '</b><small>' + MON[x.getMonth()] + '</small></button>';
+  }).join('');
+  $('bkWins').innerHTML = BOOKING.windows.map(function (w, i) { return '<button type="button" class="bk-win" data-i="' + i + '">' + esc(w) + '</button>'; }).join('');
+
+  function pick(box, cls, cb) {
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('.' + cls); if (!b) return;
+      box.querySelectorAll('.' + cls).forEach(function (n) { n.classList.remove('sel'); });
+      b.classList.add('sel'); cb(+b.dataset.i); $('bkErr1').textContent = '';
+    });
   }
-  var lines = [
-    'Namaste Guru ji 🙏',
-    '',
-    'Naam: ' + name,
-    'Janm Tithi: ' + dobTxt,
-    g('f-tob') ? 'Janm Samay: ' + g('f-tob') : null,
-    'Janm Sthan: ' + place,
-    'Seva: ' + g('f-service'),
-    g('f-msg') ? '' : null,
-    g('f-msg') ? 'Samasya: ' + g('f-msg') : null,
-    '',
-    'Kripya paramarsh dein.'
-  ].filter(function (l) { return l !== null; });
+  pick($('bkSvcs'), 'bk-svc', function (i) { st.svc = BOOKING.services[i]; });
+  pick($('bkDays'), 'bk-day', function (i) { st.day = days[i]; });
+  pick($('bkWins'), 'bk-win', function (i) { st.win = BOOKING.windows[i]; });
 
-  var msg = lines.join('\n');
-  outText.textContent = msg;
-  waLink.href = 'https://wa.me/919837114575?text=' + encodeURIComponent(msg);
-  out.classList.add('show');
-  out.scrollIntoView({ behavior: 'smooth', block: 'center' });
-});
+  function go(n) {
+    document.querySelectorAll('.bk-pane').forEach(function (p) { p.classList.remove('on'); });
+    $('bk' + n).classList.add('on');
+    document.querySelectorAll('.bk-steps li').forEach(function (li) {
+      var s = +li.dataset.s; li.classList.toggle('on', s === n || (n === 4 && s === 3)); li.classList.toggle('done', s < n);
+    });
+    $('book').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  document.querySelectorAll('.bk-back').forEach(function (b) { b.addEventListener('click', function () { go(+b.dataset.to); }); });
 
-document.getElementById('copyBtn').addEventListener('click', function () {
-  var btn = this;
-  try {
-    navigator.clipboard.writeText(outText.textContent).then(function () {
-      btn.textContent = 'Copied ✓';
-      setTimeout(function () { btn.textContent = 'Copy message'; }, 1800);
-    }).catch(function () { btn.textContent = 'Copy nahi hua'; });
-  } catch (err) { btn.textContent = 'Copy nahi hua'; }
-});
+  $('bkNext1').addEventListener('click', function () {
+    var e = !st.svc ? 'Kripya ek seva chunein.' : !st.day ? 'Kripya din chunein.' : !st.win ? 'Kripya samay chunein.' : '';
+    $('bkErr1').textContent = e; if (!e) go(2);
+  });
 
-function alertBox(text) {
-  outText.textContent = text;
-  waLink.style.display = 'none';
-  out.classList.add('show');
-  setTimeout(function () { waLink.style.display = ''; }, 10);
-}
+  var val = function (id) { return $(id).value.trim(); };
+  var fmtDate = function (x) { return x.getDate() + ' ' + MON[x.getMonth()] + ' ' + x.getFullYear() + ' (' + DAYS[x.getDay()] + 'vaar)'; };
+  var fmtDob = function (v) { return v ? v.split('-').reverse().join('-') : ''; };
+
+  $('bkNext2').addEventListener('click', function () {
+    var phone = val('b-phone').replace(/\D/g, '').replace(/^(?:91|0)(?=\d{10}$)/, '');
+    var e = !val('b-name') ? 'Kripya apna naam bharein.' :
+            phone.length !== 10 ? 'Kripya 10 ank ka sahi mobile number bharein.' :
+            !val('b-dob') ? 'Kripya janm tithi bharein.' :
+            !val('b-place') ? 'Kripya janm sthan bharein.' : '';
+    $('bkErr2').textContent = e; if (e) return;
+    st.phone = phone;
+    st.id = 'VS' + String(st.day.getDate()).padStart(2, '0') + String(st.day.getMonth() + 1).padStart(2, '0') + '-' + Math.floor(1000 + Math.random() * 9000);
+    $('bkSum').innerHTML = '<b>' + esc(st.svc.name) + '</b> · ' + esc(st.svc.hi) + '<br>📅 ' + fmtDate(st.day) + ' · ' + esc(st.win) +
+      '<br>👤 ' + esc(val('b-name')) + ' · ' + phone + '<br>🆔 Booking ID: <b>' + st.id + '</b>';
+    if (payReady()) {
+      $('bkPayOn').style.display = ''; $('bkPayOff').style.display = 'none';
+      var amt = Number(st.svc.price).toFixed(2);
+      var upi = 'upi://pay?pa=' + encodeURIComponent(BOOKING.upiId).replace(/%40/g, '@') + '&pn=' + encodeURIComponent(BOOKING.payeeName) +
+                '&am=' + amt + '&cu=INR&tn=' + encodeURIComponent('Booking ' + st.id);
+      $('bkAmt').textContent = st.svc.price; document.querySelectorAll('.bkAmt2').forEach(function (n) { n.textContent = st.svc.price; });
+      $('bkUpi').href = upi; $('bkVpa').textContent = BOOKING.upiId;
+      drawQr(upi);
+    } else {
+      $('bkPayOn').style.display = 'none'; $('bkPayOff').style.display = '';
+    }
+    go(3);
+  });
+
+  var qrLoading = null;
+  function drawQr(text) {
+    var draw = function () { var q = qrcode(0, 'M'); q.addData(text); q.make(); $('bkQr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); };
+    if (window.qrcode) return draw();
+    if (!qrLoading) qrLoading = new Promise(function (res, rej) { var s = document.createElement('script'); s.src = 'vendor/qrcode.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+    qrLoading.then(draw).catch(function () { $('bkQr').textContent = 'QR load nahi hua — UPI ID se pay karein'; });
+  }
+
+  $('bkCopy').addEventListener('click', function () { copy(BOOKING.upiId, this, 'Copy'); });
+  function copy(text, btn, label) {
+    try { navigator.clipboard.writeText(text).then(function () { btn.textContent = 'Copied ✓'; setTimeout(function () { btn.textContent = label; }, 1600); }, function () { btn.textContent = 'Copy nahi hua'; }); }
+    catch (e) { btn.textContent = 'Copy nahi hua'; }
+  }
+
+  $('bkSend').addEventListener('click', function () {
+    var utr = val('b-utr').replace(/\s/g, '');
+    if (payReady() && !/^[A-Za-z0-9]{10,22}$/.test(utr)) { $('bkErr3').textContent = 'Kripya payment ka sahi UTR / Transaction ID daalein.'; return; }
+    $('bkErr3').textContent = '';
+    var L = [
+      '🙏 Namaste Guru ji — NAYI BOOKING',
+      'Booking ID: ' + st.id, '',
+      'Seva: ' + st.svc.name + ' (' + st.svc.hi + ')',
+      'Din: ' + fmtDate(st.day), 'Samay: ' + st.win, '',
+      'Naam: ' + val('b-name'), 'Mobile: ' + st.phone,
+      'Janm Tithi: ' + fmtDob(val('b-dob')),
+      val('b-tob') ? 'Janm Samay: ' + val('b-tob') : null,
+      'Janm Sthan: ' + val('b-place'),
+      val('b-msg') ? 'Sawaal: ' + val('b-msg') : null, '',
+      payReady() ? '💰 Payment: ₹' + st.svc.price + ' UPI se bheja (' + BOOKING.upiId + ')' : '💰 Payment: fees batayein',
+      payReady() ? 'UTR: ' + utr : null, '',
+      'Kripya samay confirm karein.'
+    ].filter(function (l) { return l !== null; });
+    st.msg = L.join('\n');
+    var wa = 'https://wa.me/' + BOOKING.whatsapp + '?text=' + encodeURIComponent(st.msg);
+    $('bkId').textContent = st.id; $('bkWaAgain').href = wa;
+    window.open(wa, '_blank', 'noopener');
+    go(4);
+  });
+  $('bkCopyMsg').addEventListener('click', function () { copy(st.msg, this, 'Message copy karein'); });
+  $('bkNew').addEventListener('click', function () {
+    ['b-name', 'b-phone', 'b-dob', 'b-tob', 'b-place', 'b-msg', 'b-utr'].forEach(function (id) { $(id).value = ''; });
+    document.querySelectorAll('.bk-svc.sel,.bk-day.sel,.bk-win.sel').forEach(function (n) { n.classList.remove('sel'); });
+    st = { svc: null, day: null, win: null, id: '', msg: '' }; go(1);
+  });
+})();
 
 /* ---- Navagraha 3D orbit ---- */
 (function(){
