@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="build" content="20261202162232">
 <title>Jyotish Guru Vinod Sharma Ji — Hapur</title>
 <meta name="description" content="Jyotish Guru Vinod Sharma Ji, Brijvihar, Delhi Road, Hapur — Kundli analysis, Vastu, palmistry, face reading, relationship guidance. Call 9837114575.">
 <link rel="canonical" href="https://vinitsharma6433-cpu.github.io/WEB/">
@@ -236,6 +237,23 @@ footer .dis{max-width:62ch;margin:14px auto 0;font-size:12px;color:#6c7b94}
 "image":"https://vinitsharma6433-cpu.github.io/WEB/og-v2.jpg",
 "address":{"@type":"PostalAddress","streetAddress":"Brij Vihar Colony, Arjun Nagar, Delhi Road","addressLocality":"Hapur","addressRegion":"Uttar Pradesh","postalCode":"245101","addressCountry":"IN"},
 "hasMap":"https://www.google.com/maps/search/?api=1&query=PQH6%2BHXR+Hapur","geo":{"@type":"GeoCoordinates","latitude":28.7289828,"longitude":77.762385}}
+</script>
+<script>
+/* Auto-update: agar server par naya version hai to page khud fresh ho jaye */
+(function(){
+  try{
+    var cur=document.querySelector('meta[name="build"]').content;
+    fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'})
+      .then(function(r){return r.ok?r.text():''})
+      .then(function(t){
+        var m=t.match(/<meta name="build" content="([^"]+)"/);
+        if(!m||m[1]===cur) return;
+        var key='reloaded-'+m[1];
+        try{ if(sessionStorage.getItem(key)) return; sessionStorage.setItem(key,'1'); }catch(e){}
+        location.replace(location.pathname+'?v='+m[1]+location.hash);
+      }).catch(function(){});
+  }catch(e){}
+})();
 </script>
 </head>
 <body>
