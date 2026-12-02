@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="build" content="20261202162403">
+<meta name="build" content="20261202163233">
 <title>Jyotish Guru Vinod Sharma Ji — Hapur</title>
 <meta name="description" content="Jyotish Guru Vinod Sharma Ji, Brijvihar, Delhi Road, Hapur — Kundli analysis, Vastu, palmistry, face reading, relationship guidance. Call 9837114575.">
 <link rel="canonical" href="https://vinitsharma6433-cpu.github.io/WEB/">
@@ -192,6 +192,35 @@ section{padding:62px 0}
 .mapbar a.addr:hover{color:#f0cd7a}
 .mapbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px;color:#cdd7e8;font-size:14px}
 .mapbar b{color:#fff}
+/* ---- Navagraha Lok 3D ---- */
+.lok{background:radial-gradient(900px 500px at 50% 40%,#132c57,#06122a 70%);color:#fff}
+.lok .head h2{color:#fff}.lok .head p{color:#a9b8d0}
+.lok-stage{position:relative;height:520px;border-radius:22px;overflow:hidden;border:1px solid var(--line);
+  background:radial-gradient(600px 360px at 50% 55%,rgba(217,169,60,.14),transparent 70%),#050d1f;touch-action:pan-y}
+#lokCanvas{display:block;width:100%;height:100%;cursor:grab}
+#lokCanvas:active{cursor:grabbing}
+.lok-loading{position:absolute;inset:0;display:grid;place-items:center;color:#f0cd7a;font-size:15px;
+  font-family:'Noto Sans Devanagari',sans-serif;transition:opacity .5s}
+.lok-loading.hide{opacity:0;pointer-events:none}
+.lok-top{position:absolute;left:12px;right:12px;top:12px;display:flex;gap:10px;align-items:center;justify-content:space-between;pointer-events:none}
+.lok-hint{font-size:12.5px;color:#cdd7e8;background:rgba(5,13,31,.65);padding:6px 12px;border-radius:999px;border:1px solid rgba(217,169,60,.25)}
+.lok-tour{pointer-events:auto;font:inherit;font-size:13px;font-weight:600;color:#2a1a00;cursor:pointer;border:0;
+  background:linear-gradient(145deg,var(--gold-soft),var(--gold));padding:8px 15px;border-radius:999px;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.lok-tour.on{background:#fff}
+.lok-card{position:absolute;left:12px;right:12px;bottom:12px;max-width:380px;background:rgba(7,21,43,.92);backdrop-filter:blur(8px);
+  border:1px solid rgba(217,169,60,.45);border-radius:16px;padding:16px 18px;transform:translateY(130%);transition:transform .35s ease}
+.lok-card.open{transform:none}
+.lok-x{position:absolute;right:8px;top:6px;background:none;border:0;color:#cdd7e8;font-size:24px;cursor:pointer;line-height:1}
+.lok-name b{font-family:'Noto Sans Devanagari',sans-serif;font-size:24px;color:#f0cd7a}
+.lok-name span{margin-left:10px;font-size:13px;color:#9fb0ca;letter-spacing:.08em;text-transform:uppercase}
+.lok-card p{font-family:'Noto Sans Devanagari',sans-serif;font-size:15px;color:#e7d9b6;margin:6px 0 10px}
+.lok-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.lok-meta span{font-size:12.5px;color:#cdd7e8;border:1px solid rgba(217,169,60,.3);border-radius:999px;padding:3px 10px}
+.lok-meta span:empty{display:none}
+.lok-note{text-align:center;color:#8ea0bd;font-size:12.5px;margin-top:14px}
+@media(min-width:720px){.lok-stage{height:560px}.lok-card{right:auto}}
+@media(max-width:480px){.lok-hint{display:none}.lok-top{justify-content:flex-end}}
+
 footer{background:#050f1f;color:#8b9ab4;padding:30px 0 96px;font-size:13.4px;text-align:center}
 footer b{color:#e7d9b6;font-family:'Cinzel',serif;display:block;margin-bottom:6px;font-size:15px}
 footer .dis{max-width:62ch;margin:14px auto 0;font-size:12px;color:#6c7b94}
@@ -267,6 +296,7 @@ footer .dis{max-width:62ch;margin:14px auto 0;font-size:12px;color:#6c7b94}
     <nav class="nav">
       <a href="#services">Services</a>
       <a href="#why">Why Us</a>
+      <a href="#lok">3D Grah</a>
       <a href="#book">Kundli</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -420,6 +450,34 @@ footer .dis{max-width:62ch;margin:14px auto 0;font-size:12px;color:#6c7b94}
       <div class="why-item"><div class="n">III</div><h3>Peace &amp; Prosperity</h3><p>घर में शांति, व्यापार में उन्नति।</p></div>
       <div class="why-item"><div class="n">IV</div><h3>Dreams into Reality</h3><p>सपनों को सही समय और सही उपाय से साकार।</p></div>
     </div>
+  </div>
+</section>
+
+<!-- NAVAGRAHA LOK 3D -->
+<section class="lok" id="lok">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">3D Navagraha Lok</p>
+      <h2>नवग्रह लोक</h2>
+      <p>Kisi bhi graha par tap karein — jaaniye wo jeevan mein kya darshata hai.</p>
+      <div class="rule"></div>
+    </div>
+    <div class="lok-stage" id="lokStage">
+      <canvas id="lokCanvas" aria-label="3D Navagraha Lok"></canvas>
+      <div class="lok-loading" id="lokLoading">✦ नवग्रह लोक तैयार हो रहा है…</div>
+      <div class="lok-top">
+        <span class="lok-hint">👆 Graha par tap karein · ghumane ke liye kheenchein</span>
+        <button class="lok-tour" id="lokTour" type="button">▶ Grah Yatra</button>
+      </div>
+      <div class="lok-card" id="lokCard" role="dialog" aria-live="polite">
+        <button class="lok-x" id="lokX" type="button" aria-label="Band karein">×</button>
+        <div class="lok-name"><b id="lkHi"></b><span id="lkEn"></span></div>
+        <p id="lkMeaning"></p>
+        <div class="lok-meta"><span id="lkDay"></span><span id="lkRatna"></span></div>
+        <a class="btn btn-wa btn-sm" id="lkWa" href="#" target="_blank" rel="noopener">Is graha ke baare mein poochhein</a>
+      </div>
+    </div>
+    <p class="lok-note">Graha ki jaankari paramparik Vedic jyotish ke anusaar hai. Ratna pehnne se pehle kundli dikhakar Guru ji se salah zaroor lein.</p>
   </div>
 </section>
 
@@ -649,5 +707,241 @@ function alertBox(text) {
   window.addEventListener('resize',function(){ if(still) frame(0); });
 })();
 </script>
+<script type="module">
+/* ===== Navagraha Lok 3D (lazy: loads only when scrolled near) ===== */
+const stage = document.getElementById('lokStage');
+if (stage) {
+  const loadingEl = document.getElementById('lokLoading');
+  const io = new IntersectionObserver((es) => {
+    if (es.some(e => e.isIntersecting)) { io.disconnect(); boot().catch(fail); }
+  }, { rootMargin: '300px' });
+  io.observe(stage);
+
+  function fail(err) {
+    console.warn('Navagraha Lok:', err);
+    loadingEl.textContent = 'Is device par 3D nahi chal paaya — upar ghoomte graha dekhein ✦';
+  }
+
+  async function boot() {
+    const THREE = await import('./vendor/three.module.min.js');
+    const canvas = document.getElementById('lokCanvas');
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    let renderer;
+    try { renderer = new THREE.WebGLRenderer({ canvas, antialias: dpr < 2, alpha: true, powerPreference: 'low-power' }); }
+    catch (e) { return fail(e); }
+    renderer.setPixelRatio(dpr);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.Fog(0x050d1f, 26, 60);
+    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 200);
+
+    // ---------- data (paramparik Vedic karakatva) ----------
+    const G = [
+      { id:'surya',  hi:'सूर्य',  en:'Surya · Sun',      m:'आत्मा, पिता, मान-सम्मान और सरकारी कार्यों का कारक।', day:'रविवार',  ratna:'माणिक्य', size:1.15, r:0,   sp:0 },
+      { id:'chandra',hi:'चन्द्र', en:'Chandra · Moon',   m:'मन, माता, भावनाएँ और मानसिक शांति का कारक।',        day:'सोमवार',  ratna:'मोती',    size:.30, r:2.6, sp:.55 },
+      { id:'budh',   hi:'बुध',    en:'Budh · Mercury',   m:'बुद्धि, वाणी, व्यापार और शिक्षा का कारक।',            day:'बुधवार',  ratna:'पन्ना',   size:.32, r:3.4, sp:.45 },
+      { id:'shukra', hi:'शुक्र',  en:'Shukra · Venus',   m:'प्रेम, विवाह-सुख, कला और सुख-सुविधा का कारक।',       day:'शुक्रवार',ratna:'हीरा',    size:.42, r:4.2, sp:.36 },
+      { id:'mangal', hi:'मंगल',   en:'Mangal · Mars',    m:'साहस, ऊर्जा, भूमि-भवन और भाई का कारक।',              day:'मंगलवार', ratna:'मूंगा',   size:.38, r:5.0, sp:.30 },
+      { id:'guru',   hi:'गुरु',   en:'Guru · Jupiter',   m:'ज्ञान, धर्म, संतान और विवाह का कारक।',               day:'गुरुवार', ratna:'पुखराज',  size:.72, r:6.1, sp:.20 },
+      { id:'shani',  hi:'शनि',    en:'Shani · Saturn',   m:'कर्म, न्याय, धैर्य और मेहनत के फल का कारक।',          day:'शनिवार',  ratna:'नीलम',    size:.58, r:7.2, sp:.15 },
+      { id:'rahu',   hi:'राहु',   en:'Rahu',             m:'महत्वाकांक्षा, अचानक बदलाव और विदेश से जुड़ा छाया ग्रह।', day:'',     ratna:'गोमेद',   size:.40, r:8.1, sp:.11 },
+      { id:'ketu',   hi:'केतु',   en:'Ketu',             m:'वैराग्य, आध्यात्म और मोक्ष से जुड़ा छाया ग्रह।',        day:'',        ratna:'लहसुनिया',size:.40, r:8.1, sp:.11 },
+    ];
+
+    // ---------- helpers ----------
+    const tl = new THREE.TextureLoader();
+    const tex = (id) => { const t = tl.load('planets/' + id + '.jpg'); t.colorSpace = THREE.SRGBColorSpace; return t; };
+    const glowTex = (inner, outer) => {
+      const c = document.createElement('canvas'); c.width = c.height = 128;
+      const x = c.getContext('2d'), g = x.createRadialGradient(64,64,0,64,64,64);
+      g.addColorStop(0, inner); g.addColorStop(.35, outer); g.addColorStop(1, 'rgba(0,0,0,0)');
+      x.fillStyle = g; x.fillRect(0,0,128,128);
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+    };
+    const labels = [];
+    try { await document.fonts.load('700 40px "Noto Sans Devanagari"'); } catch (e) {}
+    const label = (text) => {
+      const c = document.createElement('canvas'); c.width = 256; c.height = 80;
+      const x = c.getContext('2d');
+      x.fillStyle = 'rgba(7,21,43,.75)'; x.strokeStyle = 'rgba(217,169,60,.6)'; x.lineWidth = 3;
+      x.beginPath(); x.roundRect(28, 12, 200, 56, 28); x.fill(); x.stroke();
+      x.fillStyle = '#ffe3a3'; x.font = '700 40px "Noto Sans Devanagari", sans-serif';
+      x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(text, 128, 42);
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false }));
+      s.scale.set(2.3, .72, 1); s.userData.base = [2.3, .72]; labels.push(s); return s;
+    };
+
+    // ---------- lights ----------
+    scene.add(new THREE.AmbientLight(0xffffff, .38));
+    const sunLight = new THREE.PointLight(0xfff1d6, 3.2, 0, 0); scene.add(sunLight);
+
+    // ---------- stars ----------
+    {
+      const n = 700, p = new Float32Array(n * 3);
+      for (let i = 0; i < n; i++) {
+        const r = 35 + Math.random() * 25, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
+        p[i*3] = r*Math.sin(ph)*Math.cos(th); p[i*3+1] = r*Math.cos(ph); p[i*3+2] = r*Math.sin(ph)*Math.sin(th);
+      }
+      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(p, 3));
+      scene.add(new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xfff3d6, size: .14, transparent: true, opacity: .85, fog: false })));
+    }
+
+    // ---------- rashi chakra (zodiac wheel) ----------
+    const wheel = (() => {
+      const S = 1024, c = document.createElement('canvas'); c.width = c.height = S;
+      const x = c.getContext('2d'), C = S/2;
+      const ring = (r, w, a) => { x.beginPath(); x.arc(C, C, r, 0, Math.PI*2); x.lineWidth = w; x.strokeStyle = `rgba(217,169,60,${a})`; x.stroke(); };
+      const fill = x.createRadialGradient(C,C,180,C,C,510); fill.addColorStop(0,'rgba(217,169,60,0)'); fill.addColorStop(.75,'rgba(217,169,60,.08)'); fill.addColorStop(1,'rgba(217,169,60,.16)');
+      x.fillStyle = fill; x.beginPath(); x.arc(C,C,505,0,Math.PI*2); x.fill();
+      ring(505, 4, .9); ring(420, 2, .7); ring(330, 1.5, .35);
+      const R = ['मेष','वृषभ','मिथुन','कर्क','सिंह','कन्या','तुला','वृश्चिक','धनु','मकर','कुंभ','मीन'];
+      x.font = '600 40px "Noto Sans Devanagari", sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      for (let i = 0; i < 12; i++) {
+        const a = i / 12 * Math.PI * 2;
+        x.beginPath(); x.moveTo(C + Math.cos(a)*420, C + Math.sin(a)*420); x.lineTo(C + Math.cos(a)*505, C + Math.sin(a)*505);
+        x.lineWidth = 2; x.strokeStyle = 'rgba(217,169,60,.7)'; x.stroke();
+        const m = a + Math.PI / 12;
+        x.save(); x.translate(C + Math.cos(m)*462, C + Math.sin(m)*462); x.rotate(m - Math.PI/2);
+        x.fillStyle = '#f0cd7a'; x.fillText(R[i], 0, 0); x.restore();
+      }
+      const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+      const mesh = new THREE.Mesh(new THREE.CircleGeometry(9.6, 96), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
+      mesh.rotation.x = -Math.PI / 2; mesh.position.y = -1.3; scene.add(mesh); return mesh;
+    })();
+
+    // ---------- Surya (centre) ----------
+    const pickables = [];
+    const bodies = [];
+    const sun = new THREE.Mesh(new THREE.SphereGeometry(G[0].size, 40, 28), new THREE.MeshBasicMaterial({ map: tex('surya') }));
+    sun.userData.i = 0; scene.add(sun); pickables.push(sun);
+    const sunGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('rgba(255,220,120,.95)','rgba(255,140,20,.35)'), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+    sunGlow.scale.set(5.2, 5.2, 1); scene.add(sunGlow);
+    const om = label('ॐ'); om.userData.base = [2.6, .82]; om.position.set(0, 2.25, 0); scene.add(om);
+    bodies.push({ i:0, mesh: sun, holder: sun });
+
+    // ---------- planets ----------
+    for (let i = 1; i < G.length; i++) {
+      const d = G[i];
+      const holder = new THREE.Group(); scene.add(holder);
+      const mat = new THREE.MeshStandardMaterial({ map: tex(d.id), roughness: .9, metalness: 0 });
+      if (d.id === 'rahu' || d.id === 'ketu') { mat.emissive = new THREE.Color(d.id === 'rahu' ? 0x2a1d55 : 0x4a2412); mat.emissiveIntensity = .9; }
+      const mesh = new THREE.Mesh(new THREE.SphereGeometry(d.size, 28, 20), mat);
+      mesh.userData.i = i; holder.add(mesh); pickables.push(mesh);
+      if (d.id === 'rahu' || d.id === 'ketu') {
+        const g = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(d.id === 'rahu' ? 'rgba(150,120,255,.7)' : 'rgba(255,150,80,.7)','rgba(80,40,140,.15)'), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+        g.scale.set(d.size * 4, d.size * 4, 1); holder.add(g);
+      }
+      if (d.id === 'shani') {
+        const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+        const g = x.createRadialGradient(128,128,0,128,128,128);
+        g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(.56,'rgba(0,0,0,0)'); g.addColorStop(.60,'rgba(236,216,168,.95)');
+        g.addColorStop(.72,'rgba(170,140,95,.7)'); g.addColorStop(.80,'rgba(240,222,176,.9)'); g.addColorStop(.92,'rgba(200,175,125,.45)'); g.addColorStop(1,'rgba(0,0,0,0)');
+        x.fillStyle = g; x.fillRect(0,0,256,256);
+        const rt = new THREE.CanvasTexture(c); rt.colorSpace = THREE.SRGBColorSpace;
+        const ring = new THREE.Mesh(new THREE.RingGeometry(d.size * 1.2, d.size * 2.3, 64), new THREE.MeshBasicMaterial({ map: rt, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
+        ring.rotation.x = -Math.PI / 2 + .45; holder.add(ring);
+      }
+      const lb = label(d.hi); lb.position.y = d.size + .62; holder.add(lb);
+      // orbit line
+      const pts = new THREE.EllipseCurve(0, 0, d.r, d.r).getPoints(96).map(p => new THREE.Vector3(p.x, 0, p.y));
+      if (d.id !== 'ketu') {
+        const line = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xd9a93c, transparent: true, opacity: .22 }));
+        scene.add(line);
+      }
+      const a0 = d.id === 'ketu' ? Math.PI : (i * 2.39);  // Ketu hamesha Rahu ke saamne
+      bodies.push({ i, mesh, holder, a0 });
+    }
+
+    // ---------- camera + interaction ----------
+    let yaw = .6, pitch = .52, dist = 21, userUntil = 0;
+    const target = new THREE.Vector3(), targetGoal = new THREE.Vector3();
+    function fit() {
+      const w = stage.clientWidth, h = stage.clientHeight;
+      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+      const hf = Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect);
+      dist = Math.max(21, (camera.aspect < 1 ? 8.9 : 10.4) / Math.tan(hf));
+      const k = camera.aspect < 1 ? 1.6 : 1.15;
+      for (const l of labels) l.scale.set(l.userData.base[0] * k, l.userData.base[1] * k, 1);
+    }
+    new ResizeObserver(fit).observe(stage); fit();
+
+    let down = null, moved = 0;
+    canvas.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY }; moved = 0; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      const dx = e.clientX - down.x, dy = e.clientY - down.y; moved += Math.abs(dx) + Math.abs(dy);
+      yaw -= dx * .006; pitch = Math.min(1.25, Math.max(.12, pitch + dy * .004));
+      down = { x: e.clientX, y: e.clientY }; userUntil = performance.now() + 3500;
+    });
+    const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+    canvas.addEventListener('pointerup', (e) => {
+      const wasTap = down && moved < 8; down = null;
+      if (!wasTap) return;
+      const r = canvas.getBoundingClientRect();
+      ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(ndc, camera);
+      const hit = ray.intersectObjects(pickables, false)[0];
+      if (hit) { stopTour(); select(hit.object.userData.i); }
+    });
+
+    // ---------- info card ----------
+    const card = document.getElementById('lokCard');
+    const $ = (id) => document.getElementById(id);
+    let selected = -1;
+    function select(i) {
+      selected = i; const d = G[i];
+      $('lkHi').textContent = d.hi; $('lkEn').textContent = d.en; $('lkMeaning').textContent = d.m;
+      $('lkDay').textContent = d.day ? 'दिन: ' + d.day : ''; $('lkRatna').textContent = 'रत्न: ' + d.ratna;
+      $('lkWa').href = 'https://wa.me/919837114575?text=' + encodeURIComponent('Namaste Guru ji 🙏 Mujhe ' + d.en.split(' ·')[0] + ' (' + d.hi + ') graha ke baare mein jaanna hai.');
+      card.classList.add('open');
+    }
+    function closeCard() { selected = -1; card.classList.remove('open'); }
+    $('lokX').addEventListener('click', () => { stopTour(); closeCard(); });
+
+    // ---------- Grah Yatra (tour) ----------
+    const tourBtn = $('lokTour'); let tour = null;
+    function stopTour() { if (tour) { clearInterval(tour); tour = null; tourBtn.classList.remove('on'); tourBtn.textContent = '▶ Grah Yatra'; } }
+    tourBtn.addEventListener('click', () => {
+      if (tour) { stopTour(); closeCard(); return; }
+      let k = 0; select(k); tourBtn.classList.add('on'); tourBtn.textContent = '■ Rokein';
+      tour = setInterval(() => { k = (k + 1) % G.length; select(k); }, 5200);
+    });
+
+    // ---------- loop (sirf dikhne par chalta hai) ----------
+    let visible = true;
+    new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) req(); }, { threshold: 0 }).observe(stage);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) req(); });
+    let raf = 0, last = performance.now(), t = 0, first = true;
+    const slow = matchMedia('(prefers-reduced-motion: reduce)').matches ? .25 : 1;
+    function req() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }
+    function loop(now) {
+      raf = 0; if (!visible || document.hidden) return;
+      const dt = Math.min(.05, (now - last) / 1000) * slow; last = now; t += dt;
+      if (now > userUntil) yaw += dt * .06;
+      for (const b of bodies) {
+        if (b.i === 0) { b.mesh.rotation.y += dt * .08; continue; }
+        const d = G[b.i], a = b.a0 + t * d.sp;
+        b.holder.position.set(Math.cos(a) * d.r, Math.sin(a * 1.3) * .12 * d.r * .1, Math.sin(a) * d.r);
+        b.mesh.rotation.y += dt * .5;
+      }
+      wheel.rotation.z += dt * .015;
+      const pulse = 1 + Math.sin(t * 2) * .04; sunGlow.scale.set(5.2 * pulse, 5.2 * pulse, 1);
+      if (selected > 0) targetGoal.copy(bodies[selected].holder.position).multiplyScalar(.55); else targetGoal.set(0, 0, 0);
+      target.lerp(targetGoal, .05);
+      const dd = selected > 0 ? dist * .72 : dist;
+      camera.position.set(target.x + Math.sin(yaw) * Math.cos(pitch) * dd, target.y + Math.sin(pitch) * dd, target.z + Math.cos(yaw) * Math.cos(pitch) * dd);
+      camera.lookAt(target);
+      renderer.render(scene, camera);
+      if (first) { first = false; loadingEl.classList.add('hide'); }
+      raf = requestAnimationFrame(loop);
+    }
+    req();
+  }
+}
+</script>
+
 </body>
 </html>
